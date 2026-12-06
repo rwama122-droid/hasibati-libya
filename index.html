@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسيباتي ليبيا | أسعار الدولار والذهب اليوم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f172a;color:#fff;padding:14px}
+.wrap{max-width:720px;margin:auto}.head{text-align:center}h1{margin:6px 0 2px}.muted{color:#cbd5e1;font-size:13px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:14px;margin:12px 0}
+.card h2{margin:0 0 8px;font-size:18px}.big{font-size:32px;font-weight:900}.row{display:flex;justify-content:space-between;gap:8px}
+.small{font-size:13px;color:#cbd5e1}.gold{color:#facc15}.green{color:#4ade80}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;margin:6px 0}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#22c55e;color:#000;font-weight:900;font-size:16px;margin-top:8px}
+.foot{text-align:center;color:#94a3b8;font-size:12px;margin-top:14px}.foot a{color:#94a3b8}
+#admin{display:none}.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head"><h1>حسيباتي ليبيا 🇱🇾</h1><div class="muted">أسعار الدولار والذهب اليوم</div><div class="muted" id="dateBox">آخر التحديث: 06/12/2026 - 11:33 ص</div></div>
+
+<div class="card"><h2>💵 دولار السوق الموازي</h2><div class="big" id="par">11.33 د.ل</div><div class="small">سعر البيع في السوق</div></div>
+
+<div class="card"><h2>🏦 دولار المصرف المركزي (الرسمي)</h2><div class="big" id="cen">6.49 د.ل</div><div class="small">سعر رسمي مستقل، يُحدّث يدوياً من الإدارة</div></div>
+
+<div class="card"><h2>💶 يورو</h2><div class="big" id="eur">13.26 د.ل</div><div class="small">يورو / دولار: <span id="eurusd">1.17</span></div></div>
+
+<div class="card"><h2>🟡 ذهب جديد - عيار 18</h2><div class="big gold" id="goldNew">1,328.36 د.ل / جرام</div><div class="small">أونصة: <span id="ounce">3,647</span> $</div></div>
+
+<div class="card"><h2>🟡 ذهب مستعمل - عيار 18</h2><div class="big gold" id="goldUsed">1,275.23 د.ل / جرام</div><div class="small">المستعمل = الجديد × 0.96</div></div>
+
+<div class="card"><h2>🏪 تبيع للمحل؟</h2><div class="big" id="sellShop">1,322.36 د.ل / جرام</div><div class="small">البيع للمحل = سعر الشراء الجديد - 6 د.ل</div></div>
+
+<div class="card"><h2>🧮 حاسبة الذهب</h2><input id="grams" type="number" value="1" min="0" step="0.1" placeholder="عدد الجرامات"><div class="row"><span>تكلفة الجديد</span><b id="calcNew">1,328.36 د.ل</b></div><div class="row"><span>قيمة المستعمل</span><b id="calcUsed">1,275.23 د.ل</b></div></div>
+
+<div id="admin" class="card"><h2>🔐 إدارة الأسعار</h2>
+<input id="inPar" type="number" step="0.01" placeholder="دولار موازي">
+<input id="inCen" type="number" step="0.01" placeholder="دولار مركزي">
+<input id="inOunce" type="number" step="1" placeholder="أونصة بالدولار">
+<input id="inEur" type="number" step="0.01" placeholder="يورو / دولار">
+<button onclick="save()">حفظ وتحديث تلقائي</button>
+<div class="small" id="adminMsg"></div></div>
+
+<div class="foot"><a href="?admin=1">دخول الإدارة</a> • حسيباتي ليبيا</div>
+</div>
+<script>
+let S=JSON.parse(localStorage.getItem('hasibati')||'null')||{par:11.33,cen:6.49,ounce:3647,eur:1.17,date:'06/12/2026 - 11:33 ص'};
+function calc(){
+let gram=S.ounce/31.1035*S.par;
+let used=gram*0.96, sell=gram-6, eur=S.par*S.eur;
+document.getElementById('par').textContent=S.par.toFixed(2)+' د.ل';
+document.getElementById('cen').textContent=S.cen.toFixed(2)+' د.ل';
+document.getElementById('eur').textContent=eur.toFixed(2)+' د.ل';
+document.getElementById('eurusd').textContent=S.eur.toFixed(2);
+document.getElementById('ounce').textContent=S.ounce.toLocaleString();
+document.getElementById('goldNew').textContent=gram.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل / جرام';
+document.getElementById('goldUsed').textContent=used.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل / جرام';
+document.getElementById('sellShop').textContent=sell.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل / جرام';
+document.getElementById('dateBox').textContent='آخر التحديث: '+S.date;
+let
