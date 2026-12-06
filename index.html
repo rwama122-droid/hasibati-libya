@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسيباتي ليبيا | حاسبة الدولار والذهب</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:linear-gradient(180deg,#0b1220,#111c33);color:#fff;padding:14px}
+.wrap{max-width:760px;margin:auto}
+.top{background:linear-gradient(90deg,#facc15,#f59e0b);color:#111;border-radius:20px;padding:16px;text-align:center}
+.top h1{margin:0;font-size:28px}.top p{margin:4px 0 0;font-size:13px}
+.date{background:#1e293b;border:1px solid #facc15;border-radius:14px;padding:10px;text-align:center;margin:12px 0;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:14px}
+.card h3{margin:0 0 6px;font-size:15px;color:#cbd5e1}.big{font-size:30px;font-weight:900}.gold{color:#facc15}.blue{color:#60a5fa}
+.small{font-size:12px;color:#94a3b8;margin-top:4px}
+.calc{background:#fff;color:#111;border-radius:18px;padding:16px;margin-top:12px}
+.calc h2{margin:0 0 10px}.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e2e8f0}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #cbd5e1;font-size:16px;margin:6px 0}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:#facc15;font-weight:900;font-size:16px;margin-top:8px}
+.btn2{background:#0f172a;color:#fff}
+.admin{display:none;background:#0f172a;border:1px solid #facc15;border-radius:18px;padding:16px;margin-top:12px}
+.foot{text-align:center;color:#94a3b8;font-size:12px;margin:14px 0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.big{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>🇱🇾 حسيباتي ليبيا</h1><p>حاسبة الدولار والذهب - أسعار اليوم</p></div>
+<div class="date" id="dateBox">آخر التحديث: 06/12/2026 - 11:33 ص</div>
+<div class="grid">
+<div class="card"><h3>💵 دولار السوق الموازي</h3><div class="big" id="par">11.33 د.ل</div><div class="small">سعر البيع في السوق</div></div>
+<div class="card"><h3>🏦 دولار المصرف المركزي</h3><div class="big blue" id="cen">6.49 د.ل</div><div class="small">سعر رسمي مستقل</div></div>
+<div class="card"><h3>💶 يورو</h3><div class="big" id="eur">13.26 د.ل</div><div class="small">يورو / دولار: <span id="eurusd">1.17</span></div></div>
+<div class="card"><h3>🟡 أونصة الذهب</h3><div class="big gold" id="ounce2">3,647 $</div><div class="small">السعر العالمي</div></div>
+</div>
+<div class="card" style="margin-top:12px"><h3>🟡 ذهب جديد - عيار 18</h3><div class="big gold" id="goldNew">1,328.36 د.ل / جرام</div><div class="small">أونصة ÷ 31.1035 × دولار موازي</div></div>
+<div class="card" style="margin-top:12px"><h3>🟡 ذهب مستعمل - عيار 18</h3><div class="big gold" id="goldUsed">1,275.23 د.ل / جرام</div><div class="small">المستعمل = الجديد × 0.96</div></div>
+<div class="card" style="margin-top:12px"><h3>🏪 تبيع للمحل؟</h3><div class="big" id="sellShop">1,322.36 د.ل / جرام</div><div class="small">البيع للمحل = الجديد - 6 د.ل</div></div>
+<div class="calc"><h2>🧮 حاسبة الذهب</h2>
+<label>عدد الجرامات</label><input id="grams" type="number" value="1" min="0" step="0.1">
+<div class="row"><span>تكلفة الذهب الجديد</span><b id="calcNew">1,328.36 د.ل</b></div>
+<div class="row"><span>قيمة الذهب المستعمل</span><b id="calcUsed">1,275.23 د.ل</b></div>
+<div class="row"><span>لو بعت للمحل</span><b id="calcSell">1,322.36 د.ل</b></div>
+</div>
+<button class="btn btn2" onclick="openAdmin()">🔐 دخول الإدارة</button>
+<div id="admin" class="admin">
+<h2 style="margin:0 0 8px">🔐 إدارة الأسعار</h2>
+<div id="passBox"><label>كلمة السر</label><input id="pass" type="password" placeholder="اكتب كلمة السر"><button class="btn" onclick="checkPass()">دخول</button><div class="small" id="passMsg" style="color:#fca5a5"></div></div>
+<div id="formBox" style="display:none">
+<label>دولار موازي</label><input id="inPar" type="number" step="0.01">
+<label>دولار مركزي (مستقل)</label><input id="inCen" type="number" step="0.01">
+<label>أونصة بالدولار</label><input id="inOunce" type="number" step="1">
+<label>يورو / دولار</label><input id="inEur" type="number" step="0.01">
+<button class="btn" onclick="save()">💾 حفظ وتحديث تلقائي</button>
+<div class="small" id="adminMsg" style="color:#4ade80;margin-top:8px"></div>
+</div></div>
+<div class="foot">حسيباتي ليبيا • الأسعار تتحدث من الإدارة • التاريخ والوقت يتحدثان تلقائياً</div>
+</div>
+<script>
+let S=JSON.parse(localStorage.getItem('hasibati2')||'null')||{par:11.33,cen:6.49,ounce:3647,eur:1.17,date:'06/12/2026 - 11:33 ص'};
+function calc(){
+let gram=S.ounce/31.1035*S.par, used=gram*0.96, sell=gram-6, eur=S.par*S.eur;
+document.getElementById('par').textContent=S.par.toFixed(2)+' د.ل';
+document.getElementById('cen').textContent=S.cen.toFixed(2)+' د.ل';
+document.getElementById('eur').textContent=eur.toFixed(2)+' د.ل';
+document.getElementById('eurusd').textContent=S.eur.toFixed(2);
+document.getElementById('ounce2').textContent=S.ounce.toLocaleString()+' $';
+document.getElementById('goldNew').textContent=gram.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل / جرام';
+document.getElementById('goldUsed').textContent=used.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل / جرام';
+document.getElementById('sellShop').textContent=sell.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل / جرام';
+document.getElementById('dateBox').textContent='آخر التحديث: '+S.date;
+let g=parseFloat(document.getElementById('grams').value||1);
+document.getElementById('calcNew').textContent=(gram*g).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل';
+document.getElementById('calcUsed').textContent=(used*g).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل';
+document.getElementById('calcSell').textContent=(sell*g).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' د.ل';
+}
+document.getElementById('grams').addEventListener('input',calc);
+function openAdmin(){document.getElementById('admin').style.display='block';document.getElementById('admin').scrollIntoView({behavior:'smooth'});}
+function checkPass(){if(document.getElementById('pass').value==='LibyanGold2026'){document.getElementById('passBox').style.display='none';document.getElementById('formBox').style.display='block';document.getElementById('inPar').value=S.par;document.getElementById('inCen').value=S.cen;document.getElementById('inOunce').value=S.ounce;document.getElementById('inEur').value=S.eur;}else{document.getElementById('passMsg').textContent='كلمة السر غلط';}}
+function save(){S.par=parseFloat(document.getElementById('inPar').value);S.cen=parseFloat(document.getElementById('inCen').value);S.ounce=parseFloat(document.getElementById('inOunce').value);S.eur=parseFloat(document.getElementById('inEur').value);let d=new Date();S.date=d.toLocaleDateString('en-GB')+' - '+d.toLocaleTimeString('ar-LY',{hour:'numeric',minute:'2-digit'});localStorage.setItem('hasibati2',JSON.stringify(S));calc();document.getElementById('adminMsg').textContent='تم الحفظ ✅ الوقت والتاريخ تحدثوا تلقائياً';}
+calc();
+</script>
+</body>
+</html>
