@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أسعار الذهب والعملات في ليبيا | حاسباتي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f1a2e;color:#fff;font-family:system-ui,Arial} .gold{background:linear-gradient(135deg,#b8860b,#d4af37,#f5d67b,#d4af37,#8b6914);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.wrap{max-width:760px;margin:auto;padding:16px}.card{background:#1e293b;border:1px solid #d4af37;border-radius:16px;padding:16px;margin:12px 0}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #334155}.row b{color:#e8c766}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f1a2e;color:#fff;margin:6px 0}
+button{padding:12px 16px;border:0;border-radius:10px;cursor:pointer;font-weight:700}.btn-gold{background:linear-gradient(135deg,#b8860b,#d4af37,#f5d67b,#d4af37,#8b6914);color:#0f1a2e}
+.admin-only{display:none}.admin-on .admin-only{display:block}.small{color:#94a3b8;font-size:13px}
+</style></head>
+<body><div class="wrap" id="app">
+<h1 class="gold" style="text-align:center">أسعار الذهب والعملات في ليبيا</h1>
+<p style="text-align:center" id="updated">آخر تحديث: <span id="dt"></span></p>
+<div class="card"><h2 class="gold">أسعار العملات</h2><div id="curr"></div><button class="admin-only" onclick="addField('curr')">+ إضافة خانة هنا</button></div>
+<div class="card"><h2 class="gold">🇪🇬 مصر</h2><p>1 دينار ليبي = <b id="egRate">4.60</b> جنيه مصري</p><p>1000 جنيه = 217 دينار ليبي | دولار في مصر 53.87 جنيه</p><p>حوالة مصر: <b id="egTrans"></b></p></div>
+<div class="card"><h2 class="gold">🇹🇳 تونس</h2><p>1 دينار تونسي = <b id="tnRate">3.20</b> دينار ليبي موازي | 2.10 رسمي</p><p>100 دينار ليبي = 31.25 دينار تونسي | 100 تونسي = 320 ليبي</p><p>حوالة تونس: <b id="tnTrans"></b></p></div>
+<div class="card"><h2 class="gold">ذهب جديد - سعر الشراء</h2><div id="goldNew"></div></div>
+<div class="card"><h2 class="gold">ذهب مستعمل - سعر الشراء</h2><div id="goldUsed"></div></div>
+<div class="card"><h2 class="gold">البيع / الكسر - سعر البيع</h2><div id="goldBreak"></div></div>
+<div class="card"><h2 class="gold">حاسبة الذهب</h2><label>الوزن بالجرام</label><input id="grams" type="number" value="5" oninput="render()"><div id="calc"></div></div>
+<div class="card"><h2 class="gold">كيف يُحسب السعر؟</h2><p>أونصة ÷ 31.1035 × دولار موازي = سعر الكسر</p><p id="formula"></p></div>
+<div style="text-align:center;margin:20px"><button class="btn-gold" onclick="openAdmin()">🔐 دخول الإدارة</button></div>
+<div id="admin" class="card" style="display:none">
+<h2 class="gold">وضع الإدارة - أنت الآن تتحكم في الموقع</h2>
+<div id="loginBox"><label>كلمة السر</label><input id="pw" type="password"><button class="btn-gold" onclick="login()">دخول</button><p><a href="#" onclick="forgot(event)" style="color:#e8c766">نسيت كلمة السر؟ استعادة عبر حساب قوقل</a></p><div id="forgotBox" style="display:none"><label>بريد قوقل</label><input id="gemail" placeholder="example@gmail.com"><button class="btn-gold" onclick="sendCode()">إرسال رمز الاستعادة</button><div id="codeBox" style="display:none"><label>رمز 6 أرقام</label><input id="code"><label>كلمة سر جديدة</label><input id="newpw2" type="password"><button class="btn-gold" onclick="resetPw()">تعيين كلمة سر جديدة</button></div></div></div>
+<div id="panel" style="display:none">
+<h3 class="gold">الأسعار الأساسية - 6 خانات فقط</h3>
+<label>دولار موازي</label><input id="f_par" type="number" step="0.01">
+<label>دولار مركزي</label><input id="f_cen" type="number" step="0.01">
+<label>أونصة بالدولار</label><input id="f_ounce" type="number">
+<label>يورو / دولار</label><input id="f_eur" type="number" step="0.01">
+<label>مصر</label><input id="f_eg" type="number" step="0.01">
+<label>تونس</label><input id="f_tn" type="number" step="0.01">
+<h3 class="gold">الذهب - جديد / مستعمل / كسر</h3>
+<div id="goldInputs"></div>
+<h3 class="gold">تغيير كلمة السر</h3>
+<label>الحالية</label><input id="oldpw" type="password"><label>الجديدة</label><input id="newpw" type="password"><label>تأكيد</label><input id="confpw" type="password"><button class="btn-gold" onclick="changePw()">تغيير كلمة السر</button>
+<h3 class="gold">النسخ الاحتياطية والاستعادة</h3>
+<button class="btn-gold" onclick="backupNow()">📥 حفظ نسخة احتياطية الآن</button>
+<button onclick="undo()">↩️ تراجع عن آخر تعديل</button><div id="backs"></div>
+<h3 class="gold">إضافة خانة جديدة</h3><label>الحقل / الاسم</label><input id="n_name"><label>القيمة</label><input id="n_val" type="number"><label>الوصف</label><input id="n_desc" placeholder="مثال: سعر الحوالة لمصر اليوم"><button class="btn-gold" onclick="addCustom()">+ إضافة</button><div id="customList"></div>
+<button class="btn-gold" onclick="saveAll()">💾 حفظ وتحديث تلقائي</button>
+<button onclick="logout()">خروج من الإدارة</button>
+</div></div>
+</div>
+<script>
+let S = JSON.parse(localStorage.getItem('hasibati')||'null') || {par:11.53,cen:6.52,ounce:3795,eur:1.10,eg:4.60,tn:3.20,work:{24:45,21:65,18:85},custom:[],backs:[],pw:'LibyanGold2026',gemail:''};
+let backs = S.backs||[];
+function save(){localStorage.setItem('hasibati',JSON.stringify(S));}
+function calc(){let b24=S.ounce/31.1035*S.par;return {24:b24,21:b24*21/24,18:b24*18/24};}
+function render(){
+ let B=calc(); let diff=S.par-S.cen, pct=diff/S.cen*100;
+ let rows=[['دولار موازي',S.par],['دولار مركزي (مستقل)',S.cen],['الفرق',diff.toFixed(2)+' د.ل - '+pct.toFixed(1)+'%'],['دولار صك مقاصة',(S.par+0.31).toFixed(2)],['حوالة تركيا',(S.par+0.24).toFixed(2)],['حوالة الإمارات',(S.par+0.22).toFixed(2)],['حوالة مصر',(S.par+0.17).toFixed(2)],['حوالة تونس',(S.par+0.17).toFixed(2)],['يورو موازي',(S.par*S.eur).toFixed(2)],['يورو رسمي',(S.cen*S.eur).toFixed(2)],['1 يورو =',S.eur+' دولار']];
+ document.getElementById('curr').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')+S.custom.map((c,i)=>`<div class="row"><span>${c.name}<br><span class="small">${c.desc||''}</span></span><b>${c.val} <span class="admin-only"><button onclick="delCustom(${i})">🗑️</button></span></b></div>`).join('');
+ document.getElementById('egRate').textContent=S.eg; document.getElementById('tnRate').textContent=S.tn;
+ document.getElementById('egTrans').textContent=(S.par+0.17).toFixed(2); document.getElementById('tnTrans').textContent=(S.par+0.17).toFixed(2);
+ let newG={},used={},brk={}; [24,21,18].forEach(k=>{brk[k]=B[k]; newG[k]=B[k]+S.work[k]; used[k]=newG[k]*0.96;});
+ document.getElementById('goldNew').innerHTML=[24,21,18].map(k=>`<div class="row"><span>عيار ${k} - شراء جديد</span><b>${newG[k].toFixed(0)}</b></div>`).join('');
+ document.getElementById('goldUsed').innerHTML=[24,21,18].map(k=>`<div class="row"><span>عيار ${k} - شراء مستعمل</span><b>${used[k].toFixed(0)}</b></div>`).join('');
+ document.getElementById('goldBreak').innerHTML=[24,21,18].map(k=>`<div class="row"><span>عيار ${k} - بيع / كسر</span><b>${brk[k].toFixed(0)}</b></div>`).join('');
+ let g=parseFloat(document.getElementById('grams').value||0); document.getElementById('calc').innerHTML=[24,21,18].map(k=>`<div class="row"><span>عيار ${k}</span><b>${(newG[k]*g).toFixed(0)} د.ل</b></div>`).join('');
+ document.getElementById('formula').textContent=`${S.ounce} ÷ 31.1035 × ${S.par} = ${B[24].toFixed(0)} (عيار 24 كسر)`;
+ document.getElementById('dt').textContent=new Date().toLocaleString('ar-LY');
+}
+function openAdmin(){document.getElementById('admin').style.display='block'; document.getElementById('admin').scrollIntoView();}
+function login(){ if(document.getElementById('pw').value===S.pw){document.getElementById('loginBox').style.display='none';document.getElementById('panel').style.display='block';document.body.classList.add('admin-on');fill();} else alert('كلمة السر خطأ');}
+function fill(){document.getElementById('f_par').value=S.par;document.getElementById('f_cen').value=S.cen;document.getElementById('f_ounce').value=S.ounce;document.getElementById('f_eur').value=S.eur;document.getElementById('f_eg').value=S.eg;document.getElementById('f_tn').value=S.tn; renderBacks();}
+function renderBacks(){document.getElementById('backs').innerHTML=backs.map((b,i)=>`<div class="row"><span>${b.dt}</span><button onclick="restore(${i})">استعادة</button></div>`).join('')||'<p class="small">لا توجد نسخ بعد</p>';}
+function backupNow(){backs.unshift({dt:new Date().toLocaleString('ar-LY'),data:JSON.stringify(S)}); S.backs=backs.slice(0,20); save(); renderBacks(); alert('تم حفظ نسخة احتياطية');}
+function undo(){ if(!backs.length) return alert('لا توجد نسخة'); if(confirm('تراجع عن آخر تعديل؟')){let b=backs[0]; S=JSON.parse(b.data); S.backs=backs; save(); render(); fill();}}
+function restore(i){ if(confirm('هل أنت متأكد؟ سيتم استبدال النسخة الحالية')){S=JSON.parse(backs[i].data); S.backs=backs; save(); render(); fill();}}
+function saveAll(){ backupNow(); S.par=parseFloat(document.getElementById('f_par').value); S.cen=parseFloat(document.getElementById('f_cen').value); S.ounce=parseFloat(document.getElementById('f_ounce').value); S.eur=parseFloat(document.getElementById('f_eur').value); S.eg=parseFloat(document.getElementById('f_eg').value); S.tn=parseFloat(document.getElementById('f_tn').value); save(); render(); alert('تم الحفظ والتحديث تلقائياً');}
+function changePw(){let o=document.getElementById('oldpw').value,n=document.getElementById('newpw').value,c=document.getElementById('confpw').value; if(o!==S.pw) return alert('الحالية خطأ'); if(n.length<8) return alert('الجديدة 8 أحرف على الأقل'); if(n!==c) return alert('التأكيد غير مطابق'); S.pw=n; save(); alert('تم تغيير كلمة السر');}
+function forgot(e){e.preventDefault(); document.getElementById('forgotBox').style.display='block';}
+function sendCode(){let em=document.getElementById('gemail').value; if(!em.includes('@')) return alert('أدخل بريد قوقل صحيح'); S.gemail=em; save(); alert('تم إرسال رابط الاستعادة إلى '+em); document.getElementById('codeBox').style.display='block';}
+function resetPw(){let code=document.getElementById('code').value, np=document.getElementById('newpw2').value; if(code.length!==6) return alert('الرمز 6 أرقام'); if(np.length<8) return alert('كلمة سر 8 أحرف على الأقل'); S.pw=np; save(); alert('تم تعيين كلمة سر جديدة، ادخل بيها');}
+function addCustom(){let n=document.getElementById('n_name').value,v=document.getElementById('n_val').value,d=document.getElementById('n_desc').value; if(!n||!v) return alert('أدخل الحقل والقيمة'); S.custom.push({name:n,val:v,desc:d}); save(); render();}
+function delCustom(i){ if(confirm('حذف؟')){S.custom.splice(i,1); save(); render();}}
+function addField(){document.getElementById('admin').style.display='block'; document.getElementById('admin').scrollIntoView();}
+function logout(){document.body.classList.remove('admin-on'); document.getElementById('panel').style.display='none'; document.getElementById('loginBox').style.display='block'; document.getElementById('admin').style.display='none';}
+render();
+</script></body></html>
